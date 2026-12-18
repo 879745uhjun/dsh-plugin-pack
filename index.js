@@ -598,12 +598,12 @@ export function apply(ctx) {
   ctx.inject(['webServer'], (scope) => {
     scope.effect(() => {
       const off = [
-        scope.webServer.register({ kind: 'exact', path: ROUTE_STATE, handler: createStateHandler(ctx, log) }),
-        scope.webServer.register({ kind: 'exact', path: ROUTE_CREATE, handler: createBuildHandler(ctx, log) }),
-        scope.webServer.register({ kind: 'exact', path: ROUTE_INSPECT, handler: createInspectHandler(log) }),
-        scope.webServer.register({ kind: 'exact', path: ROUTE_INSTALL, handler: createInstallHandler(ctx, log) }),
-        scope.webServer.register({ kind: 'exact', path: ROUTE_LATEST, handler: createLatestHandler(ctx, log) }),
-        scope.webServer.register({ kind: 'exact', path: ROUTE_RESTORE, handler: createRestoreHandler(ctx, log) }),
+        scope.webServer.register({ kind: 'exact', auth: 'anonymous', path: ROUTE_STATE, handler: createStateHandler(ctx, log) }),
+        scope.webServer.register({ kind: 'exact', auth: 'anonymous', path: ROUTE_CREATE, handler: createBuildHandler(ctx, log) }),
+        scope.webServer.register({ kind: 'exact', auth: 'anonymous', path: ROUTE_INSPECT, handler: createInspectHandler(log) }),
+        scope.webServer.register({ kind: 'exact', auth: 'anonymous', path: ROUTE_INSTALL, handler: createInstallHandler(ctx, log) }),
+        scope.webServer.register({ kind: 'exact', auth: 'anonymous', path: ROUTE_LATEST, handler: createLatestHandler(ctx, log) }),
+        scope.webServer.register({ kind: 'exact', auth: 'anonymous', path: ROUTE_RESTORE, handler: createRestoreHandler(ctx, log) }),
       ]
       return () => {
         for (const remove of off) remove()
